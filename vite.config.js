@@ -10,6 +10,7 @@ const pages = [
   "work/circuit-breakers/index.html",
   "work/valuegain/index.html",
   "work/onchain-mutineers/index.html",
+  "work/pnyx/index.html",
 ];
 
 export default defineConfig({
