@@ -64,7 +64,7 @@ const INTENTS = [
     id: "web3",
     keywords: ["web3", "crypto", "nft", "blockchain", "onchain", "token", "wallet"],
     answer:
-      "I work on Web3 projects too, including websites and tools for crypto and NFT communities. One example is Onchain Mutineers, on the Work page. If your project involves a wallet, a mint or a community, mention it when you start a project and I'll tell you if it's a fit.",
+      "I work on Web3 projects too, including websites and tools for crypto and NFT communities. One example is Pnyx, a Telegram bot and web explainer for DAO proposals, on the Work page. If your project involves a wallet, a mint or a community, mention it when you start a project and I'll tell you if it's a fit.",
   },
   {
     id: "consulting",
@@ -94,7 +94,7 @@ const INTENTS = [
     id: "work",
     keywords: ["work", "project", "projects", "portfolio", "example", "examples", "show me"],
     answer:
-      "Some of my recent work includes FST Engineering, a website for a water tank company in Lagos, Circuit Breakers, Valuegain Global Services and Onchain Mutineers. You can see them all on the Work page. Tell me which type of project is closest to yours and I'll point you to the most relevant one.",
+      "Some of my recent work includes FST Engineering, a website for a water tank company in Lagos, Pnyx, a Telegram bot and web explainer for DAO proposals, Circuit Breakers and Valuegain Global Services. You can see them all on the Work page. Tell me which type of project is closest to yours and I'll point you to the most relevant one.",
   },
   {
     id: "contact",
