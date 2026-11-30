@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f3ef" />
+    <link rel="canonical" href="https://adekunle.space/work/pnyx/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adekunle.space/work/pnyx/" />
+    <meta property="og:title" content="Pnyx — Telegram Bot & Web Explainer by Adekunle" />
+    <meta
+      property="og:image"
+      content="https://adekunle.space/assets/portrait.jpg"
+    />
+    <meta property="og:description" content="Pnyx is a Telegram bot and web explainer for GovDAO proposals on Gno.land: plain-English digests, on-chain discussion and tipping. Designed and built by Adekunle." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pnyx — Telegram Bot & Web Explainer by Adekunle" />
+    <meta name="twitter:description" content="Pnyx is a Telegram bot and web explainer for GovDAO proposals on Gno.land: plain-English digests, on-chain discussion and tipping. Designed and built by Adekunle." />
+    <meta name="twitter:image" content="https://adekunle.space/assets/portrait.jpg" />
+    <title>Pnyx — Telegram Bot & Web Explainer by Adekunle</title>
+    <meta
+      name="description"
+      content="Pnyx is a Telegram bot and web explainer for GovDAO proposals on Gno.land: plain-English digests, on-chain discussion and tipping. Designed and built by Adekunle."
+    />
+    <link rel="icon" href="/assets/portrait.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="/src/main.js"></script>
+  <!-- Vercel Web Analytics -->
+  <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="/">Adekunle</a
+      ><span class="header-role">INDEPENDENT AI DEVELOPER</span
+      ><button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="main-navigation"
+      >
+        Menu
+      </button>
+      <nav id="main-navigation" aria-label="Main navigation">
+        <a href="../../work/" aria-current="page">Work</a
+        ><a href="../../about/">About</a><a href="../../contact/">Contact</a
+        ><a class="menu-email" href="mailto:hello@adekunle.space"
+          >hello@adekunle.space</a
+        >
+      </nav>
+    </header>
+    <main id="main">
+      <section class="project-intro shell">
+        <a class="back-link" href="../">← All work</a>
+        <p class="eyebrow">WEB3</p>
+        <h1>Pnyx</h1>
+        <p class="page-description">
+          A Telegram bot and web explainer that turns DAO proposals into plain
+          English, with every summary stored on chain.
+        </p>
+        <dl class="project-meta">
+          <div>
+            <dt>CLIENT / PROJECT</dt>
+            <dd>Pnyx (GovDAO on Gno.land)</dd>
+          </div>
+          <div>
+            <dt>ROLE</dt>
+            <dd>Design, development and smart contracts</dd>
+          </div>
+          <div>
+            <dt>WEBSITE</dt>
+            <dd>
+              <a
+                href="https://pnyx.adekunle.space/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Visit live site ↗</a
+              >
+              <br />
+              <a
+                href="https://github.com/khalography/pnyx"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View the code ↗</a
+              >
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section class="case-study shell">
+        <div class="project-image pnyx">
+          <img
+            src="/assets/pnyx-logo.svg"
+            alt="Pnyx logo, a temple portico under a rising sun"
+            loading="lazy"
+            decoding="async"
+            width="1600"
+            height="1600"
+          />
+        </div>
+        <div class="case-copy">
+          <div>
+            <span class="eyebrow">01</span>
+            <h3>Challenge</h3>
+            <p>
+              DAO proposals are long, technical and written for insiders. Most
+              holders never read them, so votes happen without the context
+              that should shape them. Pnyx had to make every proposal readable
+              in minutes, and give holders a place to discuss it.
+            </p>
+          </div>
+          <div>
+            <span class="eyebrow">02</span>
+            <h3>Approach</h3>
+            <p>
+              I built Pnyx in three parts that work together: a Telegram bot
+              that sends a short digest whenever a proposal changes, a website
+              that explains each proposal, its votes and its discussion, and
+              two smart contracts on the Gno chain that keep every digest and
+              every comment on chain.
+            </p>
+          </div>
+          <div>
+            <span class="eyebrow">03</span>
+            <h3>Under the hood</h3>
+            <p>
+              A worker checks GovDAO every ten minutes, drafts each digest in
+              plain English and archives it on chain. Comments and tips are
+              signed in the browser with the Adena wallet: a comment costs
+              0.25 GNOT and a tip goes in full to the author. State lives in
+              Upstash Redis, and hosting runs on free tiers with Vercel and
+              GitHub Actions.
+            </p>
+          </div>
+          <div>
+            <span class="eyebrow">04</span>
+            <h3>Outcome</h3>
+            <p>
+              All 44 GovDAO proposals are digested and archived on chain, the
+              bot is live on Telegram and the site is live at
+              pnyx.adekunle.space. Pnyx was built for the Gnome Tavern
+              hackathon.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="shell section next-projects">
+        <div class="next-heading">
+          <h2>More work</h2>
+          <a href="../">All projects ↗</a>
+        </div>
+        <div class="project-grid">
+          <article class="project">
+            <a href="../fst-engineering/"
+              ><div class="project-image fst">
+                <img
+                  src="/assets/fst-water-tanks.webp"
+                  alt="Water tank installation from FST Engineering"
+                  loading="lazy"
+                  decoding="async"
+                  width="1376"
+                  height="768"
+                />
+              </div>
+              <div class="project-caption">
+                <h3>FST Engineering</h3>
+                <p>Web development</p>
+              </div></a
+            >
+          </article>
+          <article class="project">
+            <a href="../circuit-breakers/"
+              ><div class="project-image circuit">
+                <img
+                  src="/assets/circuit-breaker.webp"
+                  alt="Circuit Breakers mechanical device artwork"
+                  loading="lazy"
+                  decoding="async"
+                  width="1024"
+                  height="1024"
+                />
+              </div>
+              <div class="project-caption">
+                <h3>Circuit Breakers</h3>
+                <p>Web3</p>
+              </div></a
+            >
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer shell">
+      <span class="eyebrow">HAVE A PROJECT IN MIND? WRITE TO ME.</span
+      ><a class="footer-email" href="mailto:hello@adekunle.space"
+        >hello@adekunle.space</a
+      >
+      <div class="footer-bottom">
+        <div class="socials">
+          <a
+            href="https://wa.me/2348153137879"
+            target="_blank"
+            rel="noopener noreferrer"
+            >WhatsApp</a
+          ><a
+            href="https://x.com/restnett"
+            target="_blank"
+            rel="noopener noreferrer"
+            >X</a
+          ><a
+            href="/assets/Ibraheem-Qazeem-CV.pdf"
+            download="Ibraheem-Qazeem-CV.pdf"
+            >Download CV</a
+          >
+        </div>
+        <p>© 2026 Adekunle · Lagos</p>
+      </div>
+    </footer>
+  </body>
+</html>
