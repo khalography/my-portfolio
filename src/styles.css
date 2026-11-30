@@ -271,6 +271,13 @@ dt {
   object-fit: contain;
   padding: 30px;
 }
+.project-image.pnyx {
+  background: #0e2a1a;
+}
+.project-image.pnyx img {
+  object-fit: contain;
+  padding: 30px;
+}
 .about-section {
   padding-top: 104px;
 }
@@ -569,7 +576,8 @@ dt {
   height: 650px;
 }
 .case-study > .project-image.circuit img,
-.case-study > .project-image.onchain img {
+.case-study > .project-image.onchain img,
+.case-study > .project-image.pnyx img {
   padding: 60px;
 }
 .case-copy {
@@ -1015,7 +1023,8 @@ dt {
     aspect-ratio: 1.1;
   }
   .case-study > .project-image.circuit img,
-  .case-study > .project-image.onchain img {
+  .case-study > .project-image.onchain img,
+  .case-study > .project-image.pnyx img {
     padding: 25px;
   }
   .case-copy {
@@ -1091,7 +1100,8 @@ dt {
     object-fit: cover;
   }
   .project-grid .project-image.circuit img,
-  .project-grid .project-image.onchain img {
+  .project-grid .project-image.onchain img,
+  .project-grid .project-image.pnyx img {
     object-fit: contain;
     padding: 14px;
   }
