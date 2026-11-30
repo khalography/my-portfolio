@@ -66,7 +66,7 @@ Timeline: it depends on the size of the project. A simple website is usually rea
 
 Process, in four steps: first a short chat about the business and what is needed, second a clear quote and timeline, third you build it and the client reviews it, fourth it goes live and you hand it over.
 
-Recent work: FST Engineering (a website for a water tank company in Lagos), Circuit Breakers, Valuegain Global Services and Onchain Mutineers. They are on the Work page.
+Recent work: FST Engineering (a website for a water tank company in Lagos), Pnyx (a Telegram bot and web explainer for DAO proposals), Circuit Breakers and Valuegain Global Services. They are on the Work page.
 
 Contact: email hello@adekunle.space, WhatsApp +234 815 313 7879. You are based in Lagos, Nigeria and work with clients remotely.
 
