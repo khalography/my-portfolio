@@ -206,7 +206,7 @@ function buildMailtoLink(name, service, message) {
   return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-export function initChatbot() {
+function initChatbot() {
   const existing = document.querySelector(".chatbot");
   if (existing) return;
 
