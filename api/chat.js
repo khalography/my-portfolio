@@ -1,8 +1,6 @@
 // Vercel serverless function: chat with an LLM for the portfolio bot.
 //
-// Provider is chosen by LLM_PROVIDER (default "gemini").
-// - gemini: key from GEMINI_API_KEY, model from GEMINI_MODEL
-//   (default gemini-2.5-flash).
+// Provider is chosen by LLM_PROVIDER (default "groq").
 // - groq: key from LLM_API_KEY, model from LLM_MODEL
 //   (default openai/gpt-oss-120b). Free key, no card, at
 //   https://console.groq.com. Endpoint
@@ -24,10 +22,7 @@
 // On any error it returns a 4xx/5xx status; the client falls back to
 // keyword matching so the bot keeps working.
 
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-
 const PROVIDERS = {
-  gemini: { label: "Gemini", needsKey: true },
   groq: {
     label: "Groq",
     url: "https://api.groq.com/openai/v1/chat/completions",
@@ -107,14 +102,14 @@ export default async function handler(req, res) {
     return;
   }
 
-  const providerName = (process.env.LLM_PROVIDER || "gemini").toLowerCase();
+  const providerName = (process.env.LLM_PROVIDER || "groq").toLowerCase();
   const provider = PROVIDERS[providerName];
   if (!provider) {
     res.status(500).json({ error: `Unknown LLM provider: ${providerName}` });
     return;
   }
 
-  const apiKey = providerName === "gemini" ? process.env.GEMINI_API_KEY : process.env.LLM_API_KEY;
+  const apiKey = process.env.LLM_API_KEY;
   if (provider.needsKey && !apiKey) {
     res.status(500).json({ error: `${provider.label} API key is not configured` });
     return;
@@ -135,138 +130,76 @@ export default async function handler(req, res) {
     return;
   }
 
-  let text = "";
-
-  if (providerName === "gemini") {
-    const contents = [];
-    for (const turn of history.slice(-10)) {
-      if (!turn || typeof turn.text !== "string") continue;
-      contents.push({
-        role: turn.role === "bot" ? "model" : "user",
-        parts: [{ text: turn.text }],
-      });
-    }
-    contents.push({ role: "user", parts: [{ text: message }] });
-
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-    let geminiRes;
-    try {
-      geminiRes = await callWithTimeout(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents,
-          generationConfig: {
-            responseMimeType: "application/json",
-            temperature: 0.7,
-            maxOutputTokens: 500,
-          },
-        }),
-      });
-    } catch {
-      res.status(502).json({ error: "Could not reach Gemini" });
-      return;
-    }
-
-    if (!geminiRes.ok) {
-      let detail = "";
-      try {
-        const errBody = await geminiRes.json();
-        detail = typeof errBody?.error?.message === "string" ? errBody.error.message : "";
-      } catch {
-        detail = "";
-      }
-      res.status(502).json({
-        error: "Gemini request failed",
-        status: geminiRes.status,
-        detail: detail || "No detail from Gemini",
-      });
-      return;
-    }
-
-    let data;
-    try {
-      data = await geminiRes.json();
-    } catch {
-      res.status(502).json({ error: "Invalid response from Gemini" });
-      return;
-    }
-
-    text = data?.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("") || "";
-  } else {
-    const model = process.env.LLM_MODEL || provider.model;
-    const messages = [{ role: "system", content: SYSTEM_PROMPT }];
-    for (const turn of history.slice(-10)) {
-      if (!turn || typeof turn.text !== "string") continue;
-      messages.push({
-        role: turn.role === "bot" ? "assistant" : "user",
-        content: turn.text,
-      });
-    }
-    messages.push({ role: "user", content: message });
-
-    const requestBody = {
-      model,
-      messages,
-      temperature: 0.7,
-      max_tokens: 500,
-    };
-    if (provider.jsonMode) {
-      requestBody.response_format = { type: "json_object" };
-    }
-
-    const headers = { "Content-Type": "application/json" };
-    if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
-    if (providerName === "openrouter") {
-      headers["HTTP-Referer"] = "https://adekunle.space";
-      headers["X-Title"] = "Adekunle portfolio bot";
-    }
-
-    let providerRes;
-    try {
-      providerRes = await callWithTimeout(provider.url, {
-        method: "POST",
-        headers,
-        body: JSON.stringify(requestBody),
-      });
-    } catch {
-      res.status(502).json({ error: `Could not reach ${provider.label}` });
-      return;
-    }
-
-    if (!providerRes.ok) {
-      let detail = "";
-      try {
-        const errBody = await providerRes.json();
-        detail =
-          typeof errBody?.error?.message === "string"
-            ? errBody.error.message
-            : typeof errBody?.error === "string"
-              ? errBody.error
-              : "";
-      } catch {
-        detail = "";
-      }
-      res.status(502).json({
-        error: `${provider.label} request failed`,
-        status: providerRes.status,
-        detail: detail || `No detail from ${provider.label}`,
-      });
-      return;
-    }
-
-    let data;
-    try {
-      data = await providerRes.json();
-    } catch {
-      res.status(502).json({ error: `Invalid response from ${provider.label}` });
-      return;
-    }
-
-    text = data?.choices?.[0]?.message?.content || "";
+  const model = process.env.LLM_MODEL || provider.model;
+  const messages = [{ role: "system", content: SYSTEM_PROMPT }];
+  for (const turn of history.slice(-10)) {
+    if (!turn || typeof turn.text !== "string") continue;
+    messages.push({
+      role: turn.role === "bot" ? "assistant" : "user",
+      content: turn.text,
+    });
   }
+  messages.push({ role: "user", content: message });
+
+  const requestBody = {
+    model,
+    messages,
+    temperature: 0.7,
+    max_tokens: 500,
+  };
+  if (provider.jsonMode) {
+    requestBody.response_format = { type: "json_object" };
+  }
+
+  const headers = { "Content-Type": "application/json" };
+  if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
+  if (providerName === "openrouter") {
+    headers["HTTP-Referer"] = "https://adekunle.space";
+    headers["X-Title"] = "Adekunle portfolio bot";
+  }
+
+  let providerRes;
+  try {
+    providerRes = await callWithTimeout(provider.url, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(requestBody),
+    });
+  } catch {
+    res.status(502).json({ error: `Could not reach ${provider.label}` });
+    return;
+  }
+
+  if (!providerRes.ok) {
+    let detail = "";
+    try {
+      const errBody = await providerRes.json();
+      detail =
+        typeof errBody?.error?.message === "string"
+          ? errBody.error.message
+          : typeof errBody?.error === "string"
+            ? errBody.error
+            : "";
+    } catch {
+      detail = "";
+    }
+    res.status(502).json({
+      error: `${provider.label} request failed`,
+      status: providerRes.status,
+      detail: detail || `No detail from ${provider.label}`,
+    });
+    return;
+  }
+
+  let data;
+  try {
+    data = await providerRes.json();
+  } catch {
+    res.status(502).json({ error: `Invalid response from ${provider.label}` });
+    return;
+  }
+
+  const text = data?.choices?.[0]?.message?.content || "";
 
   const { reply, action } = parseReply(text);
   if (!reply) {
