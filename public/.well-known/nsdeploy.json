@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "adekunle",
+        "adekunle_assistant"
+      ],
+      "front_man": "adekunle_assistant",
+      "network": "adekunle",
+      "url": "adekunle"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

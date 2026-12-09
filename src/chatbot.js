@@ -22,6 +22,72 @@ import "./chatbot.css";
 const WHATSAPP_NUMBER = "2348153137879";
 const EMAIL = "hello@adekunle.space";
 
+// Structured facts about the site, for the agentic assistant (see the page
+// object in initChatbot). The prose answers stay in INTENTS below and are
+// the single source of truth for wording; this object holds only the
+// structured extras the assistant needs, such as project links. The work
+// details match the project captions on the homepage and the work page.
+const SITE_FACTS = {
+  services: [
+    "Website development",
+    "AI automation",
+    "AI agents",
+    "Web3 projects",
+    "Tech consulting",
+  ],
+  process: [
+    "A short chat about your business and what you need",
+    "A clear quote and timeline from me",
+    "I build it and you review it",
+    "It goes live and I hand it over",
+  ],
+  work: [
+    {
+      name: "FST Engineering",
+      url: "/work/fst-engineering/",
+      kind: "Web development",
+      detail: "A clear digital home for a water tank supplier in Lagos.",
+    },
+    {
+      name: "Pnyx",
+      url: "/work/pnyx/",
+      kind: "Web3",
+      detail: "A Telegram bot and web explainer for DAO proposals.",
+    },
+    {
+      name: "Circuit Breakers",
+      url: "/work/circuit-breakers/",
+      kind: "Web3",
+      detail: "A home for a digital collectible collection.",
+    },
+    {
+      name: "Valuegain Global Services",
+      url: "/work/valuegain/",
+      kind: "Web design",
+      detail: "Accounting services, clearly presented.",
+    },
+    {
+      name: "Onchain Mutineers",
+      url: "/work/onchain-mutineers/",
+      kind: "Web3",
+      detail: "A community platform for digital collectibles.",
+    },
+    {
+      name: "Loading Portal",
+      url: "https://loading.ng/",
+      kind: "Web development",
+      detail: "Data, airtime and bill payments.",
+    },
+  ],
+  contact: {
+    email: "hello@adekunle.space",
+    whatsapp: "+234 815 313 7879",
+    whatsappUrl: "https://wa.me/2348153137879",
+    x: "https://x.com/restnett",
+    location: "Lagos, Nigeria",
+  },
+};
+
 const QUICK_REPLIES = [
   "What services do you offer?",
   "How much does a website cost?",
@@ -161,6 +227,13 @@ function matchIntent(text) {
     }
   }
   return bestScore > 0 ? best : null;
+}
+
+// The grounded answer text for one intent, by id. Used by the page object
+// so the agentic assistant returns the same words the chat widget uses.
+function intentAnswer(id) {
+  const intent = INTENTS.find((item) => item.id === id);
+  return intent ? intent.answer : null;
 }
 
 // Phrases that mean the visitor wants to start a project, not just read
@@ -482,6 +555,67 @@ function initChatbot() {
     handleUserText(value);
     input.focus();
   });
+
+  // Page object for the agentic assistant (public/site-actions.js). It
+  // exposes the same grounded answers and the same booking flow the chat
+  // widget uses, so the assistant and the widget share one set of rules.
+  // Attached to window because the actions module is a plain static file
+  // and cannot import the Vite-bundled chatbot by a stable URL. The actions
+  // module reads it lazily at call time, so boot order does not matter.
+  const page = {
+    getState() {
+      const today = new Date();
+      return {
+        today: today.toISOString().slice(0, 10),
+        todayLabel: today.toLocaleDateString("en-GB", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        }),
+        services: SITE_FACTS.services,
+        pricing: intentAnswer("pricing"),
+        timeline: intentAnswer("timeline"),
+        process: SITE_FACTS.process,
+        work: SITE_FACTS.work,
+        contact: SITE_FACTS.contact,
+        about: intentAnswer("about"),
+      };
+    },
+    getServices() {
+      return { services: SITE_FACTS.services, answer: intentAnswer("services") };
+    },
+    getPricing() {
+      return { answer: intentAnswer("pricing") };
+    },
+    getTimeline() {
+      return { answer: intentAnswer("timeline") };
+    },
+    getProcess() {
+      return { steps: SITE_FACTS.process, answer: intentAnswer("process") };
+    },
+    getWork() {
+      return { work: SITE_FACTS.work, answer: intentAnswer("work") };
+    },
+    getContact() {
+      return { ...SITE_FACTS.contact, answer: intentAnswer("contact") };
+    },
+    getAbout() {
+      return { answer: intentAnswer("about") };
+    },
+    startBooking() {
+      if (booking) {
+        return { ok: false, reason: "A booking is already in progress in the chat." };
+      }
+      setOpen(true);
+      // Calls the widget's own startBooking function declared above in
+      // initChatbot, not this method: the bare name resolves to that
+      // function, and this method is reached as page.startBooking.
+      startBooking();
+      return { ok: true, message: "Booking started. The chat will ask for your name." };
+    },
+  };
+  window.AdekunlePage = page;
 }
 
 initChatbot();
