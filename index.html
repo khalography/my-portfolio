@@ -30,7 +30,6 @@
       rel="stylesheet"
     />
     <script type="module" src="/src/main.js"></script>
-    <script type="module" src="/site.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -70,24 +69,6 @@
       <nav id="main-navigation" aria-label="Main navigation">
         <a href="work/">Work</a><a href="about/">About</a
         ><a href="contact/">Contact</a
-        ><span class="ask-wrap"
-          ><button
-            type="button"
-            id="ask-adekunle-button"
-            class="ask-button"
-            aria-expanded="false"
-            aria-controls="assistant-panel"
-            >Ask Adekunle</button
-          ><button
-            type="button"
-            class="ask-help"
-            aria-label="What does Ask Adekunle do?"
-            aria-describedby="ask-tooltip"
-            aria-expanded="false"
-            >?</button
-          ><span id="ask-tooltip" class="ask-tooltip" role="tooltip" hidden
-            >Ask Adekunle's AI agent about services, pricing, timeline, process and past work, or start a project booking. It runs in your browser with an AI provider key you choose.</span
-          ></span
         ><a class="menu-email" href="mailto:hello@adekunle.space"
           >hello@adekunle.space</a
         >
@@ -339,30 +320,5 @@
         <p>© 2026 Adekunle · Lagos</p>
       </div>
     </footer>
-    <div
-      id="assistant-panel"
-      class="assistant-panel"
-      role="dialog"
-      aria-labelledby="assistant-panel-heading"
-      hidden
-    >
-      <div class="assistant-panel-inner">
-        <div class="assistant-panel-head">
-          <h2 id="assistant-panel-heading">Ask Adekunle</h2>
-          <button type="button" class="assistant-close" aria-label="Close assistant">Close</button>
-        </div>
-        <p>Chat with Adekunle's assistant about services, pricing, timeline, process and past work, or start a project booking.</p>
-        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. The assistant only reads this site's public information and opens the booking chat when you ask it to.</p>
-        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-        <div id="agent-app">
-          <div data-ns-slot="header"></div>
-          <div class="assistant-panels">
-            <div data-ns-slot="chat"></div>
-            <div data-ns-slot="agents"></div>
-          </div>
-          <div data-ns-slot="settings"></div>
-        </div>
-      </div>
-    </div>
   </body>
 </html>
